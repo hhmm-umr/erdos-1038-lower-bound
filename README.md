@@ -1,6 +1,7 @@
 # A Certified Lower Bound of 229/125 = 1.832 for Erdős Problem #1038
 
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--05--000054-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000054&version=1)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 ## Abstract & Main Result
