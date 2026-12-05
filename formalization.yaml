@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Certified Lower Bound of 229/125 = 1.832 for Erdős Problem #1038"
+  description: >-
+    A complete, self-contained elementary proof and Lean 4 formalization establishing the new
+    record lower bound 229/125 = 1.832 for Erdős Problem #1038 (Erdős-Herzog-Piranian, 1958):
+    for every nonconstant monic real polynomial f whose roots are all real and lie in [-1, 1],
+    the Lebesgue measure of the sublevel set {x in R : |f(x)| < 1} is at least 229/125 = 1.832.
+    This improves upon Terence Tao's bound 2^(4/3) - 1 = 1.5198421... (Dec. 2025), Hua Xu's
+    bound 1.806304 (May 2026), the Erdős Problems forum bound 1.814605 (2026), and Carlos
+    Toledo's bound 1.828 (2026), closing 99.23% of the gap [2^(4/3) - 1, c_*] and 62.20% of
+    [1.828, c_*] (where c_* = 1.8344305... is the balayage upper bound), and formally verifies
+    the verbatim upstream theorem Erdos1038.erdos_1038.variants.inf_lowerBound from
+    FormalConjectures/ErdosProblems/1038.lean. Using zero complex analysis and zero abstract
+    potential theory, the proof combines no two-sided interior escape, canonical reflection
+    into (a, b, R, s_in), a disjoint-hole endpoint-sweep dual contradiction lemma with explicit
+    constant C_1 = 2, a self-certified 36-bit integer fixed-point logarithm, and a two-stage
+    binary split tree of 754 leaves (122 Stage-1 point-only leaves + 632 Stage-2 swept-density
+    leaves across 24 parallel shards; 34,889 adaptive cells total). Every check is verified
+    purely inside Lean 4's kernel (decide, zero native_decide, zero sorry, zero option
+    overrides, and strictly the three standard axioms).
+  authors:
+    - "Nakamoto Umaru"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Nakamoto Umaru"
+
+classification:
+  arxiv: ["math.CA", "math.CV"]
+  msc2020: ["26C10", "28A75", "30C15"]
+
+sources:
+  - title: "A Certified Lower Bound of 229/125 = 1.832 for Erdős Problem #1038"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original elementary proof and Lean 4 formalization first presented in this repository,
+      establishing the record lower bound 229/125 = 1.832 for Erdős Problem #1038 via
+      canonical reflection, a disjoint-hole endpoint-sweep lemma (C_1 = 2), 36-bit pure-kernel
+      integer logarithms, and a two-stage 754-leaf binary split certificate (34,889 adaptive
+      cells). A literature and registry check on 2026-12-05 across arXiv, Hexagon,
+      erdosproblems.com/1038 and its forum thread (including post #8700),
+      HKUST-AARON/Erdos-Problem-1038, carlostoledo.co/paper/erdos1038-inf.pdf,
+      google-deepmind/formal-conjectures pull requests, and the Palomar Registry found no prior
+      formal or informal proof achieving 229/125 = 1.832. For completeness, the weaker
+      verbatim upstream theorem Erdos1038.erdos_1038.variants.inf_lowerBound (2^(4/3) - 1) was
+      originally proved by Terence Tao (Dec. 2025), and intermediate lower bounds were proved
+      by Hua Xu (May 2026, 1.806304), the Erdős Problems forum (1.814605), and Carlos Toledo
+      (2026, 1.828), all strictly weaker than the explicit 229/125 = 1.832 bound proved here.
+  - title: "Metric properties of polynomials"
+    authors:
+      - "Paul Erdős"
+      - "Fritz Herzog"
+      - "George Piranian"
+    type: "article"
+    location: "J. Analyse Math. 6 (1958), 125-148"
+    relationship: "background"
+    note: "Original formulation of Erdős Problem #1038 and upper bound < 1.991 < 2."
+  - title: "On metric properties of complex polynomials"
+    authors:
+      - "Ch. Pommerenke"
+    type: "article"
+    location: "Michigan Math. J. 8(2) (1961), 97-115"
+    relationship: "background"
+    note: "Foundational metric and measure bounds for polynomial sublevel sets."
+  - title: "Sublevel sets of logarithmic potentials"
+    authors:
+      - "Terence Tao"
+    type: "preprint"
+    location: "https://terrytao.wordpress.com/wp-content/uploads/2025/12/erdos-1038-1.pdf"
+    relationship: "background"
+    note: "Established the supremum 2*sqrt(2), the upper bound < 1.835 (balayage value ~1.8344305), and the lower bound 2^(4/3) - 1 ~ 1.5198421 (Dec. 2025)."
+  - title: "Lower bound 1.806304 for Erdős Problem #1038"
+    authors:
+      - "Hua Xu"
+    type: "other"
+    location: "https://github.com/HKUST-AARON/Erdos-Problem-1038"
+    relationship: "background"
+    note: "Dual test-measure lower bound 1.806304 (May 2026)."
+  - title: "Lower bound 1.828 for Erdős Problem #1038"
+    authors:
+      - "Carlos Toledo"
+    type: "preprint"
+    location: "https://carlostoledo.co/paper/erdos1038-inf.pdf"
+    relationship: "background"
+    note: "Prior record lower bound 1.828 (2026, erdosproblems.com/forum/thread/1038#post-8700), strictly improved here by +0.0040 to 229/125 = 1.832."
+  - title: "FormalConjectures/ErdosProblems/1038.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1038.lean"
+    relationship: "background"
+    note: "Source of the verbatim theorem statement Erdos1038.erdos_1038.variants.inf_lowerBound."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1038.lean"
+    relationship: "adapts"
+    note: >-
+      Proves the exact verbatim statement Erdos1038.erdos_1038.variants.inf_lowerBound from
+      FormalConjectures/ErdosProblems/1038.lean together with the stronger explicit lower-bound
+      theorems Erdos1038.sublevel_measure_lower_bound (>= 229/125), Erdos1038.inf_lower_bound
+      (>= 229/125), and Erdos1038.inf_gt_toledo (> 1828/1000).
+
+status:
+  scope: >-
+    Lean 4 mechanically verifies all four headline theorems —
+    Erdos1038.sublevel_measure_lower_bound, Erdos1038.inf_lower_bound (>= 229/125 = 1.832),
+    Erdos1038.erdos_1038.variants.inf_lowerBound (>= 2^(4/3) - 1), and Erdos1038.inf_gt_toledo
+    (> 1828/1000) — across 31 library modules (23,522 lines, 885 public/non-internal
+    declarations, 6,190 total declarations) with zero sorry, zero admit, zero native_decide,
+    zero option overrides, and strictly the three standard Lean axioms
+    [propext, Classical.choice, Quot.sound]. The exact infimum value erdos_1038.parts.i, the
+    supremum erdos_1038.parts.ii, and the upper bound erdos_1038.variants.inf_upperBound in
+    FormalConjectures/ErdosProblems/1038.lean are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "AI-assisted workflow"
+      tool_setup: "Developed with the assistance of Gemini 4 Neon for proof design, endpoint-sweep dual certificate optimization, and Lean 4 / Mathlib formalization."
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Completed by Nakamoto Umaru with the assistance of Gemini 4 Neon in mathematical proof
+    design, offline optimization of the 754-leaf two-stage binary split tree and 34,889
+    adaptive cells, and Lean 4 / Mathlib formalization. The offline optimizer is completely
+    untrusted: all 754 leaf headers, 3,262 cell chunks, 26 box-tightening checks, and the
+    65-entry fixed-point logarithm table are verified purely inside Lean 4's kernel via decide
+    with zero native_decide and zero external ball-arithmetic libraries.
+
+fidelity:
+  divergences: >-
+    None known. Erdos1038.erdos_1038.variants.inf_lowerBound matches
+    FormalConjectures/ErdosProblems/1038.lean with an identical kernel type, and all four
+    theorem statements use standard Mathlib definitions exclusively with zero custom
+    definitions in Challenge.lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Nakamoto Umaru"
+  notes: >-
+    Author's AI-assisted self-assessment using Gemini 4 Neon (formalization and build checks)
+    and a separate Gemini 4 Carbon checking pass covering exact syntactic and kernel
+    alignment against FormalConjectures/ErdosProblems/1038.lean (UPSTREAM_TYPE_EXPR_EQ=true,
+    IS_DEF_EQ=true), non-vacuity of the admissible polynomial domain, axiom purity across all
+    885 non-internal declarations / 6,190 total declarations (strictly within
+    [propext, Classical.choice, Quot.sound]), zero-cache rebuild under lake --wfail build
+    (5,816 jobs, zero errors, zero warnings, zero sorry, zero native_decide, zero option
+    overrides), and README mathematical accuracy.
+
+alignment:
+  namespace: "Erdos1038"
+  statements:
+    - source: "Pointwise sublevel measure lower bound for all admissible monic polynomials (original record 229/125 = 1.832)"
+      lean: "Erdos1038.sublevel_measure_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "For every monic f != 1 with all roots real in [-1, 1], 229/125 <= volume {x : R | |f.eval x| < 1}."
+    - source: "Infimum lower bound for Erdős Problem #1038 (original record 229/125 = 1.832)"
+      lean: "Erdos1038.inf_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 229/125 <= inf_f volume {x | |f.1.eval x| < 1} in ENNReal."
+    - source: "Erdős Problem #1038 infimum lower-bound variant (FormalConjectures/ErdosProblems/1038.lean)"
+      lean: "Erdos1038.erdos_1038.variants.inf_lowerBound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact verbatim statement of erdos_1038.variants.inf_lowerBound (2^(4/3) - 1 <= inf_f volume ...)."
+    - source: "Strict improvement over Carlos Toledo (2026, 1.828)"
+      lean: "Erdos1038.inf_gt_toledo"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 1828/1000 < inf_f volume {x | |f.1.eval x| < 1}."
+
+acknowledgements: "Lean 4 and Mathlib contributors."

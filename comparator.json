@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1038.sublevel_measure_lower_bound",
+    "Erdos1038.inf_lower_bound",
+    "Erdos1038.erdos_1038.variants.inf_lowerBound",
+    "Erdos1038.inf_gt_toledo"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
